@@ -7,6 +7,8 @@
 [build.environment]
   # node:sqlite e --env-file precisam do Node 22 ou mais novo
   NODE_VERSION = "22"
+  # PORT não é segredo (e nem é usado no Netlify): sem isto, o detector de segredos acha "3333" em todo lugar
+  SECRETS_SCAN_OMIT_KEYS = "PORT"
 
 [functions]
   node_bundler = "esbuild"
