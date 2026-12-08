@@ -48,7 +48,7 @@ export default function About() {
       </section>
 
       {/* ── Cursos e especializações ───────────────────────────── */}
-      <section className="bg-sand-100/70 py-16 sm:py-28">
+      <section className="band bg-sand-100/70 py-16 sm:py-28">
         <div className="container-tv">
           <SectionHeading align="left" eyebrow="Formação" title={<>Cursos e <span className="italic text-sage-600">especializações</span></>} text="Aprender sempre é parte do cuidado: cada técnica nova é mais uma forma de aliviar o seu corpo." />
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -90,7 +90,7 @@ export default function About() {
       )}
 
       {/* ── Como funciona a sessão ─────────────────────────────── */}
-      <section className="bg-sage-50 py-16 sm:py-28">
+      <section className="band bg-sage-50 py-16 sm:py-28">
         <div className="container-tv">
           <SectionHeading eyebrow="Como funciona" title={<>Uma sessão <span className="italic text-sage-600">centrada em você</span></>} />
           <div className="relative mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4">
@@ -125,7 +125,7 @@ export default function About() {
       </section>
 
       {/* ── Serviços ───────────────────────────────────────────── */}
-      <section className="bg-sand-100/70 py-16 sm:py-28">
+      <section className="band bg-sand-100/70 py-16 sm:py-28">
         <div className="container-tv">
           <SectionHeading align="left" eyebrow="Massagens" title={<>Como posso <span className="italic text-sage-600">te ajudar</span></>} />
           <div className="mt-10"><ServicesGrid /></div>

@@ -13,13 +13,16 @@ import Panel from './pages/Panel.jsx'
 import MyAccount from './pages/MyAccount.jsx'
 import { StoreProvider, useStore } from './lib/store.jsx'
 
-// Aviso quando a API local (npm run dev) não está rodando
+// Aviso quando a API não responde (no computador: o "npm run dev" não está rodando)
+const LOCAL = /^(localhost|127\.|192\.168\.|10\.)/.test(window.location.hostname)
 function OfflineBanner() {
   const { offline } = useStore()
   if (!offline) return null
   return (
     <div className="fixed inset-x-0 top-0 z-[90] bg-coral-600 px-4 py-2 text-center text-sm font-medium text-white">
-      Servidor local desligado. Rode <code className="rounded bg-white/20 px-1">npm run dev</code> (ou o arquivo .bat) para agendar e entrar.
+      {LOCAL
+        ? <>Servidor local desligado. Rode <code className="rounded bg-white/20 px-1">npm run dev</code> (ou o arquivo .bat) para agendar e entrar.</>
+        : 'Sem conexão com o servidor no momento. Tente de novo em instantes.'}
     </div>
   )
 }
@@ -69,7 +72,7 @@ export default function App() {
       <OfflineBanner />
       <Navbar page={page} />
       {/* espaço para a barra inferior do celular */}
-      <div className={page === 'agendamento' ? '' : 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0'}>
+      <div className={page === 'agendamento' ? '' : 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0'}>
         <main key={`${page}-${visit}`} className="animate-fade-in">
           <Page assessment={assessment} onAssessmentDone={setAssessment} />
         </main>

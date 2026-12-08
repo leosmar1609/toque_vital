@@ -29,6 +29,11 @@ export async function sendWhatsApp({ phone, apikey, text }) {
     // A resposta é uma página HTML curta; tira as tags para ler a mensagem.
     const body = (await res.text()).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
     const ok = res.ok && /queued|sent|enviad/i.test(body) && !/invalid|error/i.test(body)
+    // 410/5xx = o próprio CallMeBot está fora do ar (não é problema da chave nem do número)
+    if (res.status === 410 || res.status >= 500) {
+      const theirs = body.replace(/^.*?Service is down \(\d+\)\s*:?\s*/i, '').slice(0, 200)
+      return { ok: false, detail: `O CallMeBot está fora do ar no momento (HTTP ${res.status}). Não é problema da sua chave nem do número: tente de novo mais tarde. Aviso deles: ${theirs}` }
+    }
     return { ok, detail: body.slice(0, 300) || `HTTP ${res.status}` }
   } catch (e) {
     return { ok: false, detail: `Sem conexão com o CallMeBot (${e.name === 'TimeoutError' ? 'tempo esgotado' : e.message}).` }

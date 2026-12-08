@@ -21,8 +21,8 @@ export default function MobileNav({ page }) {
   ]
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-sand-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden" aria-label="Navegação principal">
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
+    <nav className="fixed inset-x-0 bottom-0 z-40 px-2.5 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] lg:hidden" aria-label="Navegação principal">
+      <ul className="mx-auto grid max-w-lg grid-cols-5 rounded-[28px] border border-sand-200/80 bg-white/95 shadow-lift backdrop-blur-xl">
         {items.map((it) => {
           const active = page === it.page || (it.page === 'entrar' && page === 'cadastro')
           return (

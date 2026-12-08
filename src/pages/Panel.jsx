@@ -106,7 +106,7 @@ export default function Panel() {
         </div>
 
         {/* Abas */}
-        <div className="sticky top-20 z-30 -mx-5 mt-6 bg-sand-50/90 px-5 py-2 backdrop-blur sm:mx-0 sm:px-0">
+        <div className="sticky top-[4.4rem] z-30 -mx-5 mt-6 bg-sand-50/90 px-5 py-2 backdrop-blur sm:top-[5.4rem] sm:mx-0 sm:px-0">
           <div className="grid grid-cols-3 gap-1 rounded-full bg-sand-100 p-1">
             {[['agenda', 'Agenda', CalendarDays], ['whatsapp', 'WhatsApp', MessageCircle], ['perfil', 'Meu perfil', UserRound]].map(([k, l, Ic]) => (
               <button key={k} type="button" onClick={() => setTab(k)}
@@ -180,10 +180,10 @@ function Agenda({ appointments, onOpen }) {
                     </span>
                     <span className="h-10 w-px bg-sand-200" />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2">
-                        <span className="truncate font-semibold text-sage-900">{a.client}</span>
-                      </span>
-                      <span className="block truncate text-sm text-muted">{serviceTitle(a.service)}</span>
+                      {/* no celular o status vai em cima do nome, para o nome e o serviço não serem cortados */}
+                      <span className="mb-1 block sm:hidden"><StatusBadge status={a.status} /></span>
+                      <span className="block font-semibold leading-snug text-sage-900">{a.client}</span>
+                      <span className="block text-sm leading-snug text-muted">{serviceTitle(a.service)}</span>
                       {a.regions.length > 0 && (
                         <span className="mt-1.5 flex flex-wrap gap-1">
                           {a.regions.slice(0, 3).map((r) => (
@@ -195,8 +195,8 @@ function Agenda({ appointments, onOpen }) {
                         </span>
                       )}
                     </span>
-                    <span className="flex flex-col items-end gap-2">
-                      <StatusBadge status={a.status} />
+                    <span className="flex shrink-0 flex-col items-end gap-2">
+                      <span className="hidden sm:block"><StatusBadge status={a.status} /></span>
                       <ChevronRight size={18} className="text-sand-400" />
                     </span>
                   </button>
@@ -364,7 +364,7 @@ function WhatsAppTab({ onOpen }) {
               )}
             </div>
           </div>
-          <p className="text-center text-xs text-muted">Simulação: a integração real com o WhatsApp entra na fase com backend.</p>
+          <p className="text-center text-xs text-muted">Simulação da resposta automática. Para responder as clientes de verdade, o próximo passo é a API oficial do WhatsApp.</p>
         </div>
       </div>
     </div>
@@ -415,8 +415,8 @@ function ProfileTab() {
         <p className="flex items-center gap-2 font-semibold text-sage-900"><GraduationCap size={18} className="text-sage-600" /> Cursos e certificações <span className="text-sm font-normal text-muted">({courses.length})</span></p>
         <div className="mt-4 space-y-2">
           {courses.map((c, i) => (
-            <div key={i} className="grid grid-cols-[1fr_auto] gap-2 rounded-2xl bg-sand-50 p-2.5 sm:grid-cols-[1.4fr_1fr_80px_auto]">
-              <input className="input col-span-2 py-2 sm:col-span-1" value={c.title} onChange={(e) => setCourses(courses.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} placeholder="Curso" />
+            <div key={i} className="grid grid-cols-[1fr_76px_auto] gap-2 rounded-2xl bg-sand-50 p-2.5 sm:grid-cols-[1.4fr_1fr_80px_auto]">
+              <input className="input col-span-3 py-2 sm:col-span-1" value={c.title} onChange={(e) => setCourses(courses.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} placeholder="Curso" />
               <input className="input py-2" value={c.place} onChange={(e) => setCourses(courses.map((x, j) => (j === i ? { ...x, place: e.target.value } : x)))} placeholder="Instituição" />
               <input className="input py-2" value={c.year} onChange={(e) => setCourses(courses.map((x, j) => (j === i ? { ...x, year: e.target.value.replace(/\D/g, '').slice(0, 4) } : x)))} placeholder="Ano" inputMode="numeric" />
               <button type="button" onClick={() => setCourses(courses.filter((_, j) => j !== i))} className="grid h-10 w-10 place-items-center self-center rounded-full text-muted hover:bg-sand-200" aria-label="Remover curso"><Trash2 size={16} /></button>

@@ -5,6 +5,11 @@ export function longDate(d) {
   return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]} de ${d.getFullYear()}`
 }
 
+// "terça, 8 de dezembro" — curto o bastante para caber no celular
+export function friendlyDate(d) {
+  return `${WEEKDAYS[d.getDay()].split('-')[0]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`
+}
+
 export function shortDate(d) {
   return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`
 }

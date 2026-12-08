@@ -57,7 +57,8 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
   body {
     @apply bg-sand-50 font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
@@ -80,6 +81,8 @@
       placeholder:text-muted/60 focus:border-sage-400 focus:ring-4 focus:ring-sage-100;
   }
   .input-error { @apply border-coral-400 focus:border-coral-500 focus:ring-coral-300/30; }
+  /* Faixa colorida de seção: bloco arredondado com respiro nas laterais (em vez de ir de ponta a ponta) */
+  .band { @apply mx-3 overflow-hidden rounded-[32px] sm:mx-5 sm:rounded-[44px]; }
   .chip {
     @apply inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition;
   }

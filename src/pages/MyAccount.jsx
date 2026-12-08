@@ -4,7 +4,7 @@ import AppointmentDetail, { StatusBadge } from '../components/AppointmentDetail.
 import { REGION_BY_ID } from '../components/body/regions.js'
 import { Button } from '../components/ui.jsx'
 import { services, fromIso, toIso } from '../data/mock.js'
-import { longDate, painLevel } from '../lib/format.js'
+import { friendlyDate, painLevel } from '../lib/format.js'
 import { useStore } from '../lib/store.jsx'
 
 export default function MyAccount() {
@@ -38,11 +38,12 @@ export default function MyAccount() {
     const s = services.find((x) => x.id === a.service)
     return (
       <li>
-        <button type="button" onClick={() => setOpenId(a.id)} className="card flex w-full items-center gap-4 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-lift">
-          <img src={s.image} alt="" className="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+        <button type="button" onClick={() => setOpenId(a.id)} className="card flex w-full items-center gap-3.5 p-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-lift sm:gap-4 sm:p-4">
+          <img src={s.image} alt="" className="h-16 w-16 shrink-0 self-start rounded-2xl object-cover" />
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold text-sage-900">{s.title}</span>
-            <span className="block text-sm first-letter:uppercase text-muted">{longDate(fromIso(a.date))} · {a.time}</span>
+            <span className="mb-1 block sm:hidden"><StatusBadge status={a.status} /></span>
+            <span className="block font-semibold leading-snug text-sage-900">{s.title}</span>
+            <span className="block text-sm first-letter:uppercase text-muted">{friendlyDate(fromIso(a.date))} · {a.time}</span>
             {a.regions.length > 0 && (
               <span className="mt-1 flex flex-wrap gap-1">
                 {a.regions.slice(0, 3).map((r) => (
@@ -53,7 +54,7 @@ export default function MyAccount() {
               </span>
             )}
           </span>
-          <span className="flex flex-col items-end gap-2"><StatusBadge status={a.status} /><ChevronRight size={18} className="text-sand-400" /></span>
+          <span className="flex shrink-0 flex-col items-end gap-2"><span className="hidden sm:block"><StatusBadge status={a.status} /></span><ChevronRight size={18} className="text-sand-400" /></span>
         </button>
       </li>
     )

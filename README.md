@@ -43,13 +43,53 @@ proxy corporativo, o envio falha com "self-signed certificate in certificate cha
 Deixe o celular no mesmo Wi-Fi do computador e abra o endereço **Network** que o terminal mostra,
 por exemplo `http://192.168.0.10:5173/#/agendar`. Se não abrir, libere o Node no firewall do Windows.
 
+## Publicar no Netlify
+
+O site (React) vira páginas estáticas e a API roda como função do Netlify (`netlify/functions/api.mjs`,
+que usa as mesmas rotas de `server/app.js`). A configuração está em `netlify.toml`.
+No Netlify o SQLite não funciona: é preciso um banco MySQL online (ex.: TiDB Cloud ou Hostinger).
+
+1. Suba o projeto para o GitHub.
+2. No Netlify: **Add new site → Import an existing project → GitHub** e escolha o repositório.
+   O build (`npm run build`), a pasta (`dist`) e as funções já vêm do `netlify.toml`.
+3. Em **Site configuration → Environment variables**, crie `DATABASE_URL` (e `DATABASE_SSL=1` no TiDB).
+   Opcional: `CALLMEBOT_APIKEY`.
+4. **Deploys → Trigger deploy**. Cada `git push` publica de novo sozinho.
+
+O painel busca novidades a cada 15 s (e na hora em que a aba volta a ficar visível), para não gastar
+demais as chamadas de função do plano gratuito.
+
 ## Banco de dados
+
+Por padrão o banco é um **SQLite em arquivo** (`data/toquevital.db`), sem instalar nada.
+O servidor fala com o banco por uma camada própria (`server/db.js`), então dá para trocar por
+**MySQL / MariaDB** (Hostinger, TiDB e outros compatíveis) sem mudar nenhuma rota.
 
 - O arquivo fica em `data/toquevital.db`. Na primeira execução ele é criado com dados de exemplo.
 - `npm run db:reset` apaga tudo e volta para os dados de exemplo. Também dá para fazer isso no
   painel: **Meu perfil → Restaurar dados de demonstração**.
 - Tabelas: `users` (clientes e profissionais), `sessions`, `appointments`, `notifications` e `settings`.
 - As senhas são gravadas com hash (scrypt). O login usa um token salvo no navegador.
+
+### Trocar para MySQL (ex.: Hostinger)
+
+1. Crie o banco MySQL no painel da hospedagem (na Hostinger: **hPanel → Bancos de dados → MySQL**) e anote host, usuário, senha e nome do banco.
+   Se o servidor Node não roda na mesma hospedagem, libere o acesso remoto (na Hostinger: **MySQL remoto**).
+2. Na pasta do projeto: `npm install mysql2`
+3. Copie `.env.example` para `.env` e preencha:
+   ```
+   DATABASE_URL=mysql://usuario:senha@host:3306/nome_do_banco
+   ```
+   No TiDB Cloud (ou outro banco gerenciado que exige conexão segura), adicione também `DATABASE_SSL=1`.
+4. Rode `npm run dev` (ou `npm start`). As tabelas são criadas sozinhas e o banco vazio recebe os dados de exemplo.
+   Se preferir criar as tabelas na mão, importe `server/db/schema.mysql.sql` pelo phpMyAdmin.
+
+Para voltar ao SQLite, deixe `DATABASE_URL` vazio. Os dados não são copiados de um banco para o outro.
+
+Onde fica cada coisa: `server/db.js` escolhe o banco e cria os dados de exemplo; `server/db/sqlite.js` e
+`server/db/mysql.js` são os dois drivers; `server/db/schema.*.sql` são as tabelas (mantenha as duas iguais).
+Ao escrever SQL novo, use parâmetros `?` e coloque as colunas `key` e `read` entre crases, porque são palavras
+reservadas no MySQL.
 
 ## Contas de exemplo (senha 123456)
 
@@ -95,4 +135,4 @@ por exemplo `http://192.168.0.10:5173/#/agendar`. Se não abrir, libere o Node n
 
 Os dados da profissional, os cursos, os serviços, os preços, os horários e os depoimentos ficam em `src/data/mock.js`.
 As fotos ficam em `public/img/` (banco de imagens gratuito Unsplash).
-O servidor fica em `server/` (`index.js` são as rotas; `db.js` são o banco e os dados iniciais).
+O servidor fica em `server/` (`app.js` são as rotas; `index.js` liga o servidor no computador; `db.js` são o banco e os dados iniciais).

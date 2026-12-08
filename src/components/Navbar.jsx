@@ -41,8 +41,10 @@ export default function Navbar({ page }) {
   const solid = scrolled || open
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? 'border-b border-sand-200/70 bg-sand-50/85 backdrop-blur-xl' : 'bg-transparent'}`}>
-      <nav className="container-tv flex h-16 items-center justify-between gap-4 sm:h-20">
+    <header className="fixed inset-x-0 top-0 z-50 px-2.5 pt-2 sm:px-4 sm:pt-3">
+      {/* Barra flutuante e arredondada: fica sólida ao rolar a página ou com o menu aberto */}
+      <div className={`mx-auto max-w-7xl rounded-[28px] border transition-all duration-500 ${solid ? 'border-sand-200/80 bg-sand-50/90 shadow-soft backdrop-blur-xl' : 'border-transparent'}`}>
+      <nav className="flex h-14 items-center justify-between gap-4 pr-1.5 pl-3.5 sm:h-16 sm:pr-3 sm:pl-6">
         <a href="#/" aria-label="Toque Vital — início"><Logo /></a>
 
         <ul className="hidden items-center gap-0.5 xl:flex">
@@ -74,7 +76,7 @@ export default function Navbar({ page }) {
 
       {/* Menu mobile */}
       <div className={`overflow-hidden transition-[max-height,opacity] duration-500 xl:hidden ${open ? 'max-h-[100dvh] opacity-100' : 'max-h-0 opacity-0'}`}>
-        <div className="container-tv h-[calc(100dvh-4rem)] overflow-y-auto pb-28">
+        <div className="h-[calc(100dvh-4.75rem)] overflow-y-auto px-4 pb-10 sm:h-[calc(100dvh-5.75rem)] sm:px-6">
           <ul className="flex flex-col pt-2">
             {[...links, { page: account.page, label: account.label, href: account.href }].map((item, i) => (
               <li key={item.page} style={{ transitionDelay: open ? `${60 + i * 45}ms` : '0ms' }} className={`transition-all duration-500 ${open ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'}`}>
@@ -87,6 +89,7 @@ export default function Navbar({ page }) {
           </ul>
           <Button as="a" href="#/agendar" size="lg" className="mt-8 w-full"><CalendarDays size={18} /> Agendar massagem</Button>
         </div>
+      </div>
       </div>
     </header>
   )

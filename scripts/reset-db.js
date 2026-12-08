@@ -1,4 +1,5 @@
 // Apaga tudo e recria os dados de exemplo:  npm run db:reset
-import { seed, DB_FILE } from '../server/db.js'
-seed()
-console.log('Banco recriado com os dados de exemplo:', DB_FILE)
+import { db, seed } from '../server/db.js'
+await seed()
+console.log('Banco recriado com os dados de exemplo:', db.label)
+await db.close()

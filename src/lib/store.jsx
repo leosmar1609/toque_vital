@@ -8,7 +8,9 @@ import { api, getToken, setToken } from './api.js'
  * aparece no computador quase na hora.
  */
 const StoreContext = createContext(null)
-const POLL_MS = 5000
+// No Netlify cada chamada conta no plano: busca a cada 15 s (cliente: 45 s), pausa com a aba escondida
+// e busca na hora quando a pessoa volta para a aba / desbloqueia o celular.
+const POLL_MS = 15000
 
 export function StoreProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -19,6 +21,7 @@ export function StoreProvider({ children }) {
   const [appointments, setAppointments] = useState([])
   const [notifications, setNotifications] = useState([])
   const [settings, setSettings] = useState(null)
+  const settingsLoaded = useRef(false)
 
   const refreshPublic = useCallback(async () => {
     try {
@@ -37,9 +40,10 @@ export function StoreProvider({ children }) {
       const list = await api('/appointments')
       setAppointments(list)
       if (u.role === 'professional') {
-        const [n, st] = await Promise.all([api('/notifications'), api('/settings')])
+        // as configurações só mudam pelo próprio painel: carrega uma vez
+        const [n, st] = await Promise.all([api('/notifications'), settingsLoaded.current ? null : api('/settings')])
         setNotifications(n)
-        setSettings((cur) => cur ?? st)
+        if (st) { settingsLoaded.current = true; setSettings((cur) => cur ?? st) }
       }
     } catch (e) {
       if (e.status === 401) { setToken(null); setUser(null) }
@@ -53,12 +57,20 @@ export function StoreProvider({ children }) {
     api('/me').then((r) => setUser(r.user)).catch(() => setToken(null)).finally(() => setReady(true))
   }, [refreshPublic])
 
-  // Dados da conta + atualização periódica
+  // Dados da conta + atualização periódica (só com a aba visível)
   useEffect(() => {
+    settingsLoaded.current = false
     refreshPrivate(user)
     if (!user) return
-    const id = setInterval(() => { refreshPrivate(user); refreshPublic() }, user.role === 'professional' ? POLL_MS : POLL_MS * 3)
-    return () => clearInterval(id)
+    const tick = () => {
+      if (document.hidden) return
+      refreshPrivate(user)
+      api('/booked').then(setBooked).catch(() => {})
+    }
+    const id = setInterval(tick, user.role === 'professional' ? POLL_MS : POLL_MS * 3)
+    const onVisible = () => { if (!document.hidden) tick() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', onVisible) }
   }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const login = useCallback(async (email, password) => {

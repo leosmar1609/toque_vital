@@ -1,3 +1,6 @@
 node_modules
 dist
-data
+# banco SQLite local (só a pasta data da raiz; src/data/mock.js precisa ir para o git)
+/data
+# senhas e chaves
+.env

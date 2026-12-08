@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process'
 
 const procs = [
-  spawn(process.execPath, ['--use-system-ca', '--watch-path=server', 'server/index.js'], { stdio: 'inherit', env: { ...process.env, SERVE_SITE: '0' } }),
+  spawn(process.execPath, ['--use-system-ca', '--env-file-if-exists=.env', '--watch-path=server', 'server/index.js'], { stdio: 'inherit', env: { ...process.env, SERVE_SITE: '0' } }),
   spawn(['npx vite', ...process.argv.slice(2)].join(' '), { stdio: 'inherit', shell: true }),
 ]
 const stop = () => { procs.forEach((p) => p.kill()); process.exit() }

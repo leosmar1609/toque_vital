@@ -82,7 +82,7 @@ export default function Register() {
   }
 
   return (
-    <section className="relative pt-24 pb-24 sm:pt-36">
+    <section className="relative overflow-x-clip pt-24 pb-24 sm:pt-36">
       <div className="pointer-events-none absolute -top-32 -right-20 -z-10 h-[420px] w-[420px] rounded-full bg-sage-200/50 blur-3xl" />
       <div className="container-tv max-w-3xl">
         <div className="animate-fade-up">
@@ -95,8 +95,8 @@ export default function Register() {
         <div className="mt-6 grid grid-cols-2 gap-2 rounded-3xl bg-sand-100 p-1.5 animate-fade-up">
           {[['client', 'Sou cliente', UserRound, 'Agendar e acompanhar'], ['professional', 'Sou profissional', Flower2, 'Receber agendamentos']].map(([r, label, Ic, sub]) => (
             <button key={r} type="button" onClick={() => { setRole(r); setSubmitted(false); setTouched({}) }}
-              className={`flex items-center gap-3 rounded-[20px] p-3 text-left transition-all duration-300 ${role === r ? 'bg-white shadow-soft' : 'hover:bg-white/50'}`}>
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition ${role === r ? 'bg-sage-700 text-white' : 'bg-white text-sage-700'}`}><Ic size={18} /></span>
+              className={`flex min-w-0 items-center gap-2.5 rounded-[20px] p-2.5 text-left sm:gap-3 sm:p-3 transition-all duration-300 ${role === r ? 'bg-white shadow-soft' : 'hover:bg-white/50'}`}>
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition sm:h-10 sm:w-10 ${role === r ? 'bg-sage-700 text-white' : 'bg-white text-sage-700'}`}><Ic size={18} /></span>
               <span className="min-w-0">
                 <span className="block text-sm font-semibold text-sage-900">{label}</span>
                 <span className="block truncate text-xs text-muted">{sub}</span>
@@ -166,8 +166,8 @@ export default function Register() {
                   <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-sage-900"><GraduationCap size={16} className="text-sage-600" /> Cursos e certificações <span className="text-coral-500">*</span></p>
                   <div className="space-y-2.5" data-invalid={!!(submitted && errors.courses)}>
                     {form.courses.map((c, i) => (
-                      <div key={i} className="grid grid-cols-[1fr_auto] gap-2 rounded-2xl bg-sand-50 p-3 sm:grid-cols-[1.4fr_1fr_90px_auto]">
-                        <input className="input col-span-2 py-2.5 sm:col-span-1" value={c.title} onChange={(e) => setCourse(i, { title: e.target.value })} placeholder="Nome do curso" />
+                      <div key={i} className="grid grid-cols-[1fr_76px_auto] gap-2 rounded-2xl bg-sand-50 p-3 sm:grid-cols-[1.4fr_1fr_90px_auto]">
+                        <input className="input col-span-3 py-2.5 sm:col-span-1" value={c.title} onChange={(e) => setCourse(i, { title: e.target.value })} placeholder="Nome do curso" />
                         <input className="input py-2.5" value={c.place} onChange={(e) => setCourse(i, { place: e.target.value })} placeholder="Instituição" />
                         <input className="input py-2.5" value={c.year} onChange={(e) => setCourse(i, { year: e.target.value.replace(/\D/g, '').slice(0, 4) })} placeholder="Ano" inputMode="numeric" />
                         <button type="button" onClick={() => set('courses', form.courses.length > 1 ? form.courses.filter((_, j) => j !== i) : [{ title: '', place: '', year: '' }])} className="grid h-11 w-11 place-items-center self-center rounded-full text-muted hover:bg-sand-200" aria-label="Remover curso"><Trash2 size={16} /></button>
@@ -199,7 +199,7 @@ export default function Register() {
           {serverError && <p className="mt-5 rounded-2xl bg-coral-300/20 p-3 text-sm font-medium text-coral-600">{serverError}</p>}
 
           <div className="mt-8 flex flex-col-reverse items-center justify-between gap-4 border-t border-sand-200 pt-6 sm:flex-row">
-            <p className="flex items-center gap-2 text-xs text-muted"><Lock size={14} /> Protótipo: os dados ficam só neste navegador.</p>
+            <p className="flex items-center gap-2 text-xs text-muted"><Lock size={14} /> Seus dados ficam protegidos e só a profissional vê.</p>
             <Button type="submit" size="lg" disabled={saving} className="w-full sm:w-auto">
               {saving ? <><Loader2 size={18} className="animate-spin" /> Criando conta…</> : <><Check size={18} /> Criar conta</>}
             </Button>

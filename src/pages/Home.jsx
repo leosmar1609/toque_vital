@@ -85,7 +85,7 @@ export default function Home() {
       </section>
 
       {/* ── Como agendar (mostre onde incomoda) ────────────────── */}
-      <section className="relative overflow-hidden bg-sage-900 py-16 text-white sm:py-28">
+      <section className="band relative bg-sage-900 py-16 text-white sm:py-28">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-sage-700/40 blur-3xl" />
         <div className="container-tv relative grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -141,7 +141,7 @@ export default function Home() {
       </section>
 
       {/* ── Sobre ──────────────────────────────────────────────── */}
-      <section className="bg-sand-100/70 py-16 sm:py-28">
+      <section className="band bg-sand-100/70 py-16 sm:py-28">
         <div className="container-tv grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             <div className="grid grid-cols-[1.25fr_1fr] gap-3 sm:gap-4">

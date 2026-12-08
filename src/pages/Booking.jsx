@@ -10,7 +10,7 @@ import { REGION_BY_ID } from '../components/body/regions.js'
 import Icon from '../lib/icons.jsx'
 import { Button, Field, Toggle } from '../components/ui.jsx'
 import { services, slotsForDate, contact, toIso, fromIso } from '../data/mock.js'
-import { longDate, money, maskPhone, isValidPhone, isValidEmail, shortDate, painLevel } from '../lib/format.js'
+import { longDate, money, maskPhone, isValidPhone, isValidEmail, shortDate, painLevel, WEEKDAYS } from '../lib/format.js'
 import { useStore } from '../lib/store.jsx'
 
 const STEPS = ['Serviço', 'Onde incomoda', 'Dia e horário', 'Sua conta']
@@ -254,15 +254,16 @@ export default function Booking({ assessment }) {
       </div>
 
       {/* Barra fixa (celular) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-sand-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
-        <div className="mx-auto flex max-w-xl items-center gap-3">
+      <div className="fixed inset-x-0 bottom-0 z-40 px-2.5 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] lg:hidden">
+        <div className={`mx-auto flex max-w-xl items-center gap-3 rounded-[30px] border border-sand-200/80 bg-white/95 py-2 pr-2 shadow-lift backdrop-blur-xl ${step > 0 ? "pl-2" : "pl-5"}`}>
           {step > 0 && (
             <button type="button" onClick={() => setStep(step - 1)} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-sand-200 text-sage-800" aria-label="Voltar"><ArrowLeft size={18} /></button>
           )}
           <div className="min-w-0 flex-1 text-xs leading-tight">
-            <p className="truncate font-semibold text-sage-900">{service ? service.title : 'Escolha a massagem'}</p>
+            {/* na última etapa o resumo completo já aparece na tela; aqui fica só o dia e a hora, que cabem ao lado do botão */}
+            <p className="truncate font-semibold text-sage-900">{step === 3 && date ? `${WEEKDAYS[date.getDay()][0].toUpperCase()}${WEEKDAYS[date.getDay()].slice(1, 3)}, ${shortDate(date).slice(0, 5)}` : service ? service.title : 'Escolha a massagem'}</p>
             <p className="truncate text-muted">
-              {date && time ? `${shortDate(date)} às ${time}` : service ? `${service.duration} min · ${money(service.price)}` : `${STEPS.length} passos rápidos`}
+              {date && time ? (step === 3 ? `às ${time}` : `${shortDate(date).slice(0, 5)} às ${time}`) : service ? `${service.duration} min · ${money(service.price)}` : `${STEPS.length} passos rápidos`}
             </p>
           </div>
           <NextButton step={step} canNext={canNext} sending={sending} onClick={next} compact label={!user && (mode === "signup" ? "Criar e agendar" : "Entrar e agendar")} />

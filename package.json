@@ -6,17 +6,19 @@
   "scripts": {
     "dev": "node scripts/dev.js",
     "build": "vite build",
-    "start": "vite build && node --use-system-ca server/index.js",
-    "server": "node --use-system-ca server/index.js",
-    "db:reset": "node scripts/reset-db.js"
+    "start": "vite build && node --use-system-ca --env-file-if-exists=.env server/index.js",
+    "server": "node --use-system-ca --env-file-if-exists=.env server/index.js",
+    "db:reset": "node --env-file-if-exists=.env scripts/reset-db.js"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "express": "^4.22.3",
     "lucide-react": "^1.88.0",
+    "mysql2": "^3.26.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "serverless-http": "^3.2.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

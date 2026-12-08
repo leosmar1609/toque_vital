@@ -1,0 +1,23 @@
+# Configuração do Netlify: site (Vite) + API (função em netlify/functions/api.mjs)
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  # node:sqlite e --env-file precisam do Node 22 ou mais novo
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  # o driver do MySQL fica fora do pacote (vai inteiro de node_modules)
+  external_node_modules = ["mysql2"]
+  # o arquivo com as tabelas é lido na primeira conexão
+  included_files = ["server/db/schema.mysql.sql"]
+
+# As chamadas do site para /api/... vão para a função
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
