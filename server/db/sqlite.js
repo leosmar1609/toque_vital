@@ -5,7 +5,8 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-const HERE = dirname(fileURLToPath(import.meta.url))
+// import.meta.url não existe quando o Netlify empacota em CommonJS; aí usa a pasta do projeto
+const HERE = import.meta.url ? dirname(fileURLToPath(import.meta.url)) : join(process.cwd(), 'server', 'db')
 // raiz do projeto, fora da pasta "server" vigiada pelo --watch
 // (SQLITE_FILE troca o arquivo, útil para testes)
 const FILE = process.env.SQLITE_FILE || join(HERE, '..', '..', 'data', 'toquevital.db')

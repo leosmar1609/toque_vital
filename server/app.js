@@ -1,8 +1,8 @@
 // Rotas da API do Toque Vital (Express). Usado por server/index.js (no seu computador)
-// e por netlify/functions/api.mjs (no Netlify). Banco: veja server/db.js.
+// e por netlify/functions/api.cjs (no Netlify). Banco: veja server/db.js.
 import express from 'express'
 import { randomBytes } from 'node:crypto'
-import { db, seed, hashPassword, checkPassword } from './db.js'
+import { db, openDb, seed, hashPassword, checkPassword } from './db.js'
 import { services, professional as defaultProfile, slotsForDate, fromIso, toIso } from '../src/data/mock.js'
 import { isValidEmail, isValidPhone, isValidCpf } from '../src/lib/format.js'
 import { sendWhatsApp, newAppointmentText } from './whatsapp.js'
@@ -72,7 +72,7 @@ async function newSession(userId) {
 }
 
 /* ── Público ─────────────────────────────────────────────────── */
-app.get('/api/health', (_req, res) => res.json({ ok: true, db: db.dialect }))
+app.get('/api/health', h(async (_req, res) => res.json({ ok: true, db: (await openDb()).dialect })))
 
 app.get('/api/site', h(async (_req, res) => {
   const owner = await db.get("SELECT * FROM users WHERE role = 'professional' ORDER BY id LIMIT 1")

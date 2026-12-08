@@ -45,7 +45,7 @@ por exemplo `http://192.168.0.10:5173/#/agendar`. Se não abrir, libere o Node n
 
 ## Publicar no Netlify
 
-O site (React) vira páginas estáticas e a API roda como função do Netlify (`netlify/functions/api.mjs`,
+O site (React) vira páginas estáticas e a API roda como função do Netlify (`netlify/functions/api.cjs`,
 que usa as mesmas rotas de `server/app.js`). A configuração está em `netlify.toml`.
 No Netlify o SQLite não funciona: é preciso um banco MySQL online (ex.: TiDB Cloud ou Hostinger).
 

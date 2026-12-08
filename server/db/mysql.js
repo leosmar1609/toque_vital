@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-const HERE = dirname(fileURLToPath(import.meta.url))
+// import.meta.url não existe quando o Netlify empacota em CommonJS; aí usa a pasta do projeto
+const HERE = import.meta.url ? dirname(fileURLToPath(import.meta.url)) : join(process.cwd(), 'server', 'db')
 const clean = (params) => params.map((v) => (v === undefined ? null : v))
 const q = (c) => `\`${c}\``
 
